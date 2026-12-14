@@ -1,0 +1,453 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 7.5 (Python 3.13.14 on win32)" generated="2026-12-14T22:47:45.899652" rpa="false" schemaversion="5">
+<suite id="s1" name="Day01 Router Connectivity" source="C:\Python_Learning\GNS3-Protocol\robot_tests\day01\day01_router_connectivity.robot">
+<test id="s1-t1" name="INT-001 Verify R1 Console Connection" line="24">
+<kw name="Open Connection" owner="Telnet">
+<msg time="2026-12-14T22:47:45.988579" level="TRACE">Arguments: [ 'localhost' | port='5004' | timeout='10 seconds' ]</msg>
+<msg time="2026-12-14T22:47:45.988712" level="INFO">Opening connection to localhost:5004 with prompt: None</msg>
+<msg time="2026-12-14T22:47:46.007119" level="TRACE">Return: 1</msg>
+<arg>${R1_HOST}</arg>
+<arg>port=${R1_PORT}</arg>
+<arg>timeout=10 seconds</arg>
+<doc>Opens a new Telnet connection to the given host and port.</doc>
+<status status="PASS" start="2026-12-14T22:47:45.988333" elapsed="0.018931"/>
+</kw>
+<kw name="Set Prompt" owner="Telnet">
+<msg time="2026-12-14T22:47:46.007887" level="TRACE">Arguments: [ '(?m)^R1#\\s*$' | prompt_is_regexp=True ]</msg>
+<msg time="2026-12-14T22:47:46.008207" level="TRACE">Return: (None, False)</msg>
+<arg>${R1_PROMPT}</arg>
+<arg>prompt_is_regexp=True</arg>
+<doc>Sets the prompt used by the current connection.</doc>
+<status status="PASS" start="2026-12-14T22:47:46.007710" elapsed="0.000544"/>
+</kw>
+<kw name="Write Bare" owner="Telnet">
+<msg time="2026-12-14T22:47:46.008535" level="TRACE">Arguments: [ '\n' ]</msg>
+<msg time="2026-12-14T22:47:46.008605" level="TRACE">send b'\n'</msg>
+<msg time="2026-12-14T22:47:46.008682" level="TRACE">Return: None</msg>
+<arg>\n</arg>
+<doc>Writes the given text, and nothing else, into the connection.</doc>
+<status status="PASS" start="2026-12-14T22:47:46.008473" elapsed="0.000239"/>
+</kw>
+<kw name="Read Until Prompt" owner="Telnet">
+<msg time="2026-12-14T22:47:46.008935" level="TRACE">Arguments: [  ]</msg>
+<msg time="2026-12-14T22:47:46.009161" level="TRACE">recv b'\xff\xfd\x18\xff\xfb\x01\xff\xfb\x03\xff\xfe"Connected to Dynamips VM "R1" (ID 1, t'</msg>
+<msg time="2026-12-14T22:47:46.009208" level="TRACE">IAC DO 24</msg>
+<msg time="2026-12-14T22:47:46.009285" level="TRACE">IAC WILL 1</msg>
+<msg time="2026-12-14T22:47:46.009341" level="TRACE">IAC WILL 3</msg>
+<msg time="2026-12-14T22:47:46.009383" level="TRACE">IAC DONT 34</msg>
+<msg time="2026-12-14T22:47:46.009455" level="TRACE">recv b'ype c7200) - Console port\r\nPress ENTER to get the '</msg>
+<msg time="2026-12-14T22:47:46.009503" level="TRACE">recv b'prompt.\r\n3            unassigned      YES unset  a'</msg>
+<msg time="2026-12-14T22:47:46.009544" level="TRACE">recv b'dministratively down down    \r\nPort-channel1      '</msg>
+<msg time="2026-12-14T22:47:46.009586" level="TRACE">recv b'    10.10.10.1      YES NVRAM  up                 '</msg>
+<msg time="2026-12-14T22:47:46.009628" level="TRACE">recv b'   up      \r\nR1#\r\nR1#\r\nR1#show ip interface brief\r'</msg>
+<msg time="2026-12-14T22:47:46.009677" level="INFO">Connected to Dynamips VM "R1" (ID 1, type c7200) - Console port
+Press ENTER to get the prompt.
+3            unassigned      YES unset  administratively down down    
+Port-channel1          10.10.10.1      YES NVRAM  up                    up      
+R1#</msg>
+<msg time="2026-12-14T22:47:46.009711" level="TRACE">Return: 'Connected to Dynamips VM "R1" (ID 1, type c7200) - Console port\r\nPress ENTER to get the prompt.\r\n3            unassigned      YES unset  administratively down down    \r\nPort-channel1          10.10.10.1      YES NVRAM  up                    up      \r\nR1#\r'</msg>
+<msg time="2026-12-14T22:47:46.009802" level="INFO">${output} = Connected to Dynamips VM "R1" (ID 1, type c7200) - Console port
+Press ENTER to get the prompt.
+3            unassigned      YES unset  administratively down down    
+Port-channel1          10.10.10...</msg>
+<var>${output}</var>
+<doc>Reads output until the prompt is encountered.</doc>
+<status status="PASS" start="2026-12-14T22:47:46.008876" elapsed="0.000955"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2026-12-14T22:47:46.010352" level="TRACE">Arguments: [ 'Connected to Dynamips VM "R1" (ID 1, type c7200) - Console port\r\nPress ENTER to get the prompt.\r\n3            unassigned      YES unset  administratively down down    \r\nPort-channel1          10.10.10.1      YES NVRAM  up                    up      \r\nR1#\r' ]</msg>
+<msg time="2026-12-14T22:47:46.010408" level="INFO">Connected to Dynamips VM "R1" (ID 1, type c7200) - Console port
+Press ENTER to get the prompt.
+3            unassigned      YES unset  administratively down down    
+Port-channel1          10.10.10.1      YES NVRAM  up                    up      
+R1#</msg>
+<msg time="2026-12-14T22:47:46.010451" level="TRACE">Return: None</msg>
+<arg>${output}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2026-12-14T22:47:46.010123" elapsed="0.000356"/>
+</kw>
+<kw name="Should Contain" owner="BuiltIn">
+<msg time="2026-12-14T22:47:46.012046" level="TRACE">Arguments: [ 'Connected to Dynamips VM "R1" (ID 1, type c7200) - Console port\r\nPress ENTER to get the prompt.\r\n3            unassigned      YES unset  administratively down down    \r\nPort-channel1          10.10.10.1      YES NVRAM  up                    up      \r\nR1#\r' | 'R1#' ]</msg>
+<msg time="2026-12-14T22:47:46.012241" level="TRACE">Return: None</msg>
+<arg>${output}</arg>
+<arg>R1#</arg>
+<doc>Fails if the `container` does not contain the `item` one or more times.</doc>
+<status status="PASS" start="2026-12-14T22:47:46.010681" elapsed="0.001638"/>
+</kw>
+<kw name="Close Connection" owner="Telnet">
+<msg time="2026-12-14T22:47:46.012947" level="TRACE">Arguments: [  ]</msg>
+<msg time="2026-12-14T22:47:46.013464" level="INFO">R1#
+R1#show ip interface brief</msg>
+<msg time="2026-12-14T22:47:46.013540" level="TRACE">Return: '\nR1#\r\nR1#show ip interface brief\r'</msg>
+<doc>Closes the current Telnet connection.</doc>
+<status status="PASS" start="2026-12-14T22:47:46.012740" elapsed="0.000842"/>
+</kw>
+<status status="PASS" start="2026-12-14T22:47:45.987306" elapsed="0.026524"/>
+</test>
+<test id="s1-t2" name="INT-002 verify show ip interface brief in R1" line="34">
+<kw name="Open Connection" owner="Telnet">
+<msg time="2026-12-14T22:47:46.015272" level="TRACE">Arguments: [ 'localhost' | port='5004' | timeout='10 seconds' ]</msg>
+<msg time="2026-12-14T22:47:46.015367" level="INFO">Opening connection to localhost:5004 with prompt: None</msg>
+<msg time="2026-12-14T22:47:46.017142" level="TRACE">Return: 2</msg>
+<arg>${R1_HOST}</arg>
+<arg>port=${R1_PORT}</arg>
+<arg>timeout=10 seconds</arg>
+<doc>Opens a new Telnet connection to the given host and port.</doc>
+<status status="PASS" start="2026-12-14T22:47:46.015071" elapsed="0.002217"/>
+</kw>
+<kw name="Set Prompt" owner="Telnet">
+<msg time="2026-12-14T22:47:46.017970" level="TRACE">Arguments: [ '(?m)^R1#\\s*$' | prompt_is_regexp=True ]</msg>
+<msg time="2026-12-14T22:47:46.018083" level="TRACE">Return: (None, False)</msg>
+<arg>${R1_PROMPT}</arg>
+<arg>prompt_is_regexp=True</arg>
+<doc>Sets the prompt used by the current connection.</doc>
+<status status="PASS" start="2026-12-14T22:47:46.017760" elapsed="0.000371"/>
+</kw>
+<kw name="Write" owner="Telnet">
+<msg time="2026-12-14T22:47:46.018501" level="TRACE">Arguments: [ 'show ip interface brief' ]</msg>
+<msg time="2026-12-14T22:47:46.018577" level="TRACE">send b'show ip interface brief\r\n'</msg>
+<msg time="2026-12-14T22:47:46.018711" level="TRACE">recv b'\xff\xfd\x18\xff\xfb\x01\xff\xfb\x03\xff\xfe"Connected to Dynamips VM "R1" (ID 1, t'</msg>
+<msg time="2026-12-14T22:47:46.018738" level="TRACE">IAC DO 24</msg>
+<msg time="2026-12-14T22:47:46.018776" level="TRACE">IAC WILL 1</msg>
+<msg time="2026-12-14T22:47:46.018810" level="TRACE">IAC WILL 3</msg>
+<msg time="2026-12-14T22:47:46.018840" level="TRACE">IAC DONT 34</msg>
+<msg time="2026-12-14T22:47:46.018892" level="TRACE">recv b'ype c7200) - Console port\r\nPress ENTER to get the '</msg>
+<msg time="2026-12-14T22:47:46.018934" level="INFO">Connected to Dynamips VM "R1" (ID 1, type c7200) - Console port</msg>
+<msg time="2026-12-14T22:47:46.019123" level="TRACE">Return: 'Connected to Dynamips VM "R1" (ID 1, type c7200) - Console port\r\n'</msg>
+<arg>show ip interface brief</arg>
+<doc>Writes the given text plus a newline into the connection.</doc>
+<status status="PASS" start="2026-12-14T22:47:46.018432" elapsed="0.000727"/>
+</kw>
+<kw name="Write Bare" owner="Telnet">
+<msg time="2026-12-14T22:47:46.019505" level="TRACE">Arguments: [ '\n' ]</msg>
+<msg time="2026-12-14T22:47:46.019618" level="TRACE">send b'\n'</msg>
+<msg time="2026-12-14T22:47:46.019757" level="TRACE">Return: None</msg>
+<arg>\n</arg>
+<doc>Writes the given text, and nothing else, into the connection.</doc>
+<status status="PASS" start="2026-12-14T22:47:46.019412" elapsed="0.000398"/>
+</kw>
+<kw name="Read Until Prompt" owner="Telnet">
+<msg time="2026-12-14T22:47:46.020074" level="TRACE">Arguments: [  ]</msg>
+<msg time="2026-12-14T22:47:46.020177" level="TRACE">recv b'prompt.\r\n3            unassigned      YES unset  a'</msg>
+<msg time="2026-12-14T22:47:46.020227" level="TRACE">recv b'dministratively down down    \r\nPort-channel1      '</msg>
+<msg time="2026-12-14T22:47:46.020269" level="TRACE">recv b'    10.10.10.1      YES NVRAM  up                 '</msg>
+<msg time="2026-12-14T22:47:46.020312" level="TRACE">recv b'   up      \r\nR1#\r\nR1#\r\nR1#show ip interface brief\r'</msg>
+<msg time="2026-12-14T22:47:46.020359" level="INFO">Press ENTER to get the prompt.
+3            unassigned      YES unset  administratively down down    
+Port-channel1          10.10.10.1      YES NVRAM  up                    up      
+R1#</msg>
+<msg time="2026-12-14T22:47:46.020389" level="TRACE">Return: 'Press ENTER to get the prompt.\r\n3            unassigned      YES unset  administratively down down    \r\nPort-channel1          10.10.10.1      YES NVRAM  up                    up      \r\nR1#\r'</msg>
+<msg time="2026-12-14T22:47:46.020467" level="INFO">${output} = Press ENTER to get the prompt.
+3            unassigned      YES unset  administratively down down    
+Port-channel1          10.10.10.1      YES NVRAM  up                    up      
+R1#</msg>
+<var>${output}</var>
+<doc>Reads output until the prompt is encountered.</doc>
+<status status="PASS" start="2026-12-14T22:47:46.020022" elapsed="0.000468"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2026-12-14T22:47:46.020959" level="TRACE">Arguments: [ 'Press ENTER to get the prompt.\r\n3            unassigned      YES unset  administratively down down    \r\nPort-channel1          10.10.10.1      YES NVRAM  up                    up      \r\nR1#\r' ]</msg>
+<msg time="2026-12-14T22:47:46.021022" level="INFO">Press ENTER to get the prompt.
+3            unassigned      YES unset  administratively down down    
+Port-channel1          10.10.10.1      YES NVRAM  up                    up      
+R1#</msg>
+<msg time="2026-12-14T22:47:46.021066" level="TRACE">Return: None</msg>
+<arg>${output}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2026-12-14T22:47:46.020705" elapsed="0.000386"/>
+</kw>
+<kw name="Should Contain" owner="BuiltIn">
+<msg time="2026-12-14T22:47:46.022880" level="TRACE">Arguments: [ 'Press ENTER to get the prompt.\r\n3            unassigned      YES unset  administratively down down    \r\nPort-channel1          10.10.10.1      YES NVRAM  up                    up      \r\nR1#\r' | 'Interface' ]</msg>
+<msg time="2026-12-14T22:47:46.023329" level="FAIL">'Press ENTER to get the prompt.
+3            unassigned      YES unset  administratively down down    
+Port-channel1          10.10.10.1      YES NVRAM  up                    up      
+R1#' does not contain 'Interface'</msg>
+<msg time="2026-12-14T22:47:46.023587" level="DEBUG">Traceback (most recent call last):
+  None
+AssertionError: 'Press ENTER to get the prompt.
+3            unassigned      YES unset  administratively down down    
+Port-channel1          10.10.10.1      YES NVRAM  up                    up      
+R1#' does not contain 'Interface'</msg>
+<arg>${output}</arg>
+<arg>Interface</arg>
+<doc>Fails if the `container` does not contain the `item` one or more times.</doc>
+<status status="FAIL" start="2026-12-14T22:47:46.021400" elapsed="0.002235">'Press ENTER to get the prompt.
+3            unassigned      YES unset  administratively down down    
+Port-channel1          10.10.10.1      YES NVRAM  up                    up      
+R1#' does not contain 'Interface'</status>
+</kw>
+<kw name="Should Contain" owner="BuiltIn">
+<arg>${output}</arg>
+<arg>Port-channel1</arg>
+<doc>Fails if the `container` does not contain the `item` one or more times.</doc>
+<status status="NOT RUN" start="2026-12-14T22:47:46.023974" elapsed="0.000030"/>
+</kw>
+<kw name="Execute Command" owner="Telnet">
+<var>${output}</var>
+<arg>show ip interface brief</arg>
+<doc>Executes the given `command` and reads, logs, and returns resulting output.</doc>
+<status status="NOT RUN" start="2026-12-14T22:47:46.024173" elapsed="0.000017"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<arg>${output}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="NOT RUN" start="2026-12-14T22:47:46.024610" elapsed="0.036834"/>
+</kw>
+<kw name="Should Contain" owner="BuiltIn">
+<arg>${output}</arg>
+<arg>Port-channel1</arg>
+<doc>Fails if the `container` does not contain the `item` one or more times.</doc>
+<status status="NOT RUN" start="2026-12-14T22:47:46.078368" elapsed="0.000057"/>
+</kw>
+<kw name="Should Match Regexp" owner="BuiltIn">
+<arg>${output}</arg>
+<arg>(?im)^Port-channel1\\s+.*\\sup\\s+up\\s*$</arg>
+<doc>Fails if the `string` does not match the regular expression `pattern`.</doc>
+<status status="NOT RUN" start="2026-12-14T22:47:46.079471" elapsed="0.000076"/>
+</kw>
+<kw name="Close Connection" owner="Telnet" type="TEARDOWN">
+<msg time="2026-12-14T22:47:46.080341" level="TRACE">Arguments: [  ]</msg>
+<msg time="2026-12-14T22:47:46.080590" level="INFO">R1#
+R1#show ip interface brief</msg>
+<msg time="2026-12-14T22:47:46.080671" level="TRACE">Return: '\nR1#\r\nR1#show ip interface brief\r'</msg>
+<doc>Closes the current Telnet connection.</doc>
+<status status="PASS" start="2026-12-14T22:47:46.080252" elapsed="0.000482"/>
+</kw>
+<status status="FAIL" start="2026-12-14T22:47:46.014360" elapsed="0.066541">'Press ENTER to get the prompt.
+3            unassigned      YES unset  administratively down down    
+Port-channel1          10.10.10.1      YES NVRAM  up                    up      
+R1#' does not contain 'Interface'</status>
+</test>
+<test id="s1-t3" name="INT-003 verify R1 interface status" line="57">
+<kw name="Open Connection" owner="Telnet">
+<msg time="2026-12-14T22:47:46.082280" level="TRACE">Arguments: [ 'localhost' | port='5004' | timeout='10 seconds' ]</msg>
+<msg time="2026-12-14T22:47:46.082373" level="INFO">Opening connection to localhost:5004 with prompt: None</msg>
+<msg time="2026-12-14T22:47:46.083824" level="TRACE">Return: 3</msg>
+<arg>${R1_HOST}</arg>
+<arg>port=${R1_PORT}</arg>
+<arg>timeout=10 seconds</arg>
+<doc>Opens a new Telnet connection to the given host and port.</doc>
+<status status="PASS" start="2026-12-14T22:47:46.082095" elapsed="0.001869"/>
+</kw>
+<kw name="Set Prompt" owner="Telnet">
+<msg time="2026-12-14T22:47:46.084605" level="TRACE">Arguments: [ '(?m)^R1#\\s*$' | prompt_is_regexp=True ]</msg>
+<msg time="2026-12-14T22:47:46.084685" level="TRACE">Return: (None, False)</msg>
+<arg>${R1_PROMPT}</arg>
+<arg>prompt_is_regexp=True</arg>
+<doc>Sets the prompt used by the current connection.</doc>
+<status status="PASS" start="2026-12-14T22:47:46.084441" elapsed="0.000280"/>
+</kw>
+<kw name="Write" owner="Telnet">
+<msg time="2026-12-14T22:47:46.085014" level="TRACE">Arguments: [ 'show ip interface brief \n' ]</msg>
+<msg time="2026-12-14T22:47:46.085084" level="TRACE">send b'show ip interface brief \n\r\n'</msg>
+<msg time="2026-12-14T22:47:46.085237" level="TRACE">recv b'\xff\xfd\x18\xff\xfb\x01\xff\xfb\x03\xff\xfe"Connected to Dynamips VM "R1" (ID 1, t'</msg>
+<msg time="2026-12-14T22:47:46.085277" level="TRACE">IAC DO 24</msg>
+<msg time="2026-12-14T22:47:46.085424" level="TRACE">IAC WILL 1</msg>
+<msg time="2026-12-14T22:47:46.085468" level="TRACE">IAC WILL 3</msg>
+<msg time="2026-12-14T22:47:46.085509" level="TRACE">IAC DONT 34</msg>
+<msg time="2026-12-14T22:47:46.085576" level="TRACE">recv b'ype c7200) - Console port\r\nPress ENTER to get the '</msg>
+<msg time="2026-12-14T22:47:46.085621" level="INFO">Connected to Dynamips VM "R1" (ID 1, type c7200) - Console port</msg>
+<msg time="2026-12-14T22:47:46.085653" level="TRACE">Return: 'Connected to Dynamips VM "R1" (ID 1, type c7200) - Console port\r\n'</msg>
+<arg>show ip interface brief \n</arg>
+<doc>Writes the given text plus a newline into the connection.</doc>
+<status status="PASS" start="2026-12-14T22:47:46.084936" elapsed="0.000751"/>
+</kw>
+<kw name="Read Until Prompt" owner="Telnet">
+<msg time="2026-12-14T22:47:46.086053" level="TRACE">Arguments: [  ]</msg>
+<msg time="2026-12-14T22:47:46.086198" level="TRACE">recv b'prompt.\r\n3            unassigned      YES unset  a'</msg>
+<msg time="2026-12-14T22:47:46.086250" level="TRACE">recv b'dministratively down down    \r\nPort-channel1      '</msg>
+<msg time="2026-12-14T22:47:46.086291" level="TRACE">recv b'    10.10.10.1      YES NVRAM  up                 '</msg>
+<msg time="2026-12-14T22:47:46.086330" level="TRACE">recv b'   up      \r\nR1#\r\nR1#\r\nR1#show ip interface brief\r'</msg>
+<msg time="2026-12-14T22:47:46.086371" level="INFO">Press ENTER to get the prompt.
+3            unassigned      YES unset  administratively down down    
+Port-channel1          10.10.10.1      YES NVRAM  up                    up      
+R1#</msg>
+<msg time="2026-12-14T22:47:46.086402" level="TRACE">Return: 'Press ENTER to get the prompt.\r\n3            unassigned      YES unset  administratively down down    \r\nPort-channel1          10.10.10.1      YES NVRAM  up                    up      \r\nR1#\r'</msg>
+<msg time="2026-12-14T22:47:46.086488" level="INFO">${output1} = Press ENTER to get the prompt.
+3            unassigned      YES unset  administratively down down    
+Port-channel1          10.10.10.1      YES NVRAM  up                    up      
+R1#</msg>
+<var>${output1}</var>
+<doc>Reads output until the prompt is encountered.</doc>
+<status status="PASS" start="2026-12-14T22:47:46.085933" elapsed="0.000577"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2026-12-14T22:47:46.087008" level="TRACE">Arguments: [ 'Press ENTER to get the prompt.\r\n3            unassigned      YES unset  administratively down down    \r\nPort-channel1          10.10.10.1      YES NVRAM  up                    up      \r\nR1#\r' ]</msg>
+<msg time="2026-12-14T22:47:46.087068" level="INFO">Press ENTER to get the prompt.
+3            unassigned      YES unset  administratively down down    
+Port-channel1          10.10.10.1      YES NVRAM  up                    up      
+R1#</msg>
+<msg time="2026-12-14T22:47:46.087104" level="TRACE">Return: None</msg>
+<arg>${output1}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2026-12-14T22:47:46.086776" elapsed="0.000353"/>
+</kw>
+<kw name="Write Bare" owner="Telnet">
+<msg time="2026-12-14T22:47:46.087357" level="TRACE">Arguments: [ 'show ip interface brief \n' ]</msg>
+<msg time="2026-12-14T22:47:46.087406" level="TRACE">send b'show ip interface brief \n'</msg>
+<msg time="2026-12-14T22:47:46.087501" level="TRACE">Return: None</msg>
+<arg>show ip interface brief \n</arg>
+<doc>Writes the given text, and nothing else, into the connection.</doc>
+<status status="PASS" start="2026-12-14T22:47:46.087301" elapsed="0.000233"/>
+</kw>
+<kw name="Read Until Prompt" owner="Telnet">
+<msg time="2026-12-14T22:47:46.087739" level="TRACE">Arguments: [  ]</msg>
+<msg time="2026-12-14T22:47:46.087801" level="INFO">R1#</msg>
+<msg time="2026-12-14T22:47:46.087831" level="TRACE">Return: '\nR1#\r'</msg>
+<msg time="2026-12-14T22:47:46.089487" level="INFO">${output2} = 
+R1#</msg>
+<var>${output2}</var>
+<doc>Reads output until the prompt is encountered.</doc>
+<status status="PASS" start="2026-12-14T22:47:46.087694" elapsed="0.001893"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2026-12-14T22:47:46.090699" level="TRACE">Arguments: [ '\nR1#\r' ]</msg>
+<msg time="2026-12-14T22:47:46.090810" level="INFO">
+R1#</msg>
+<msg time="2026-12-14T22:47:46.090861" level="TRACE">Return: None</msg>
+<arg>${output2}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2026-12-14T22:47:46.090281" elapsed="0.000619"/>
+</kw>
+<kw name="Should Contain" owner="BuiltIn">
+<msg time="2026-12-14T22:47:46.094537" level="TRACE">Arguments: [ '\nR1#\r' | 'Port-channel1' ]</msg>
+<msg time="2026-12-14T22:47:46.094741" level="FAIL">'
+R1#' does not contain 'Port-channel1'</msg>
+<msg time="2026-12-14T22:47:46.094835" level="DEBUG">Traceback (most recent call last):
+  None
+AssertionError: '
+R1#' does not contain 'Port-channel1'</msg>
+<arg>${output2}</arg>
+<arg>Port-channel1</arg>
+<doc>Fails if the `container` does not contain the `item` one or more times.</doc>
+<status status="FAIL" start="2026-12-14T22:47:46.094086" elapsed="0.000781">'
+R1#' does not contain 'Port-channel1'</status>
+</kw>
+<kw name="Should Match Regexp" owner="BuiltIn">
+<arg>${output2}</arg>
+<arg>(?im)^Port-channel1\\s+.*\\sup\\s+up\\s*$</arg>
+<doc>Fails if the `string` does not match the regular expression `pattern`.</doc>
+<status status="NOT RUN" start="2026-12-14T22:47:46.095962" elapsed="0.000099"/>
+</kw>
+<kw name="Close Connection" owner="Telnet" type="TEARDOWN">
+<msg time="2026-12-14T22:47:46.096661" level="TRACE">Arguments: [  ]</msg>
+<msg time="2026-12-14T22:47:46.097055" level="INFO">R1#show ip interface brief</msg>
+<msg time="2026-12-14T22:47:46.097130" level="TRACE">Return: '\nR1#show ip interface brief\r'</msg>
+<doc>Closes the current Telnet connection.</doc>
+<status status="PASS" start="2026-12-14T22:47:46.096568" elapsed="0.000617"/>
+</kw>
+<status status="FAIL" start="2026-12-14T22:47:46.081555" elapsed="0.015964">'
+R1#' does not contain 'Port-channel1'</status>
+</test>
+<test id="s1-t4" name="INT-004 Verify Router Interface" line="73">
+<kw name="Open Connection" owner="Telnet">
+<msg time="2026-12-14T22:47:46.100993" level="TRACE">Arguments: [ 'localhost' | port='5004' ]</msg>
+<msg time="2026-12-14T22:47:46.101130" level="INFO">Opening connection to localhost:5004 with prompt: None</msg>
+<msg time="2026-12-14T22:47:46.102531" level="TRACE">Return: 4</msg>
+<arg>localhost</arg>
+<arg>port=5004</arg>
+<doc>Opens a new Telnet connection to the given host and port.</doc>
+<status status="PASS" start="2026-12-14T22:47:46.100615" elapsed="0.002063"/>
+</kw>
+<kw name="Set Prompt" owner="Telnet">
+<msg time="2026-12-14T22:47:46.103277" level="TRACE">Arguments: [ '(?m)^R1#\\s*$' | prompt_is_regexp=True ]</msg>
+<msg time="2026-12-14T22:47:46.103371" level="TRACE">Return: (None, False)</msg>
+<arg>${R1_PROMPT}</arg>
+<arg>prompt_is_regexp=True</arg>
+<doc>Sets the prompt used by the current connection.</doc>
+<status status="PASS" start="2026-12-14T22:47:46.103107" elapsed="0.000297"/>
+</kw>
+<kw name="Write" owner="Telnet">
+<msg time="2026-12-14T22:47:46.103777" level="TRACE">Arguments: [ 'show ip interface brief' ]</msg>
+<msg time="2026-12-14T22:47:46.103875" level="TRACE">send b'show ip interface brief\r\n'</msg>
+<msg time="2026-12-14T22:47:46.104103" level="TRACE">recv b'\xff\xfd\x18\xff\xfb\x01\xff\xfb\x03\xff\xfe"Connected to Dynamips VM "R1" (ID 1, t'</msg>
+<msg time="2026-12-14T22:47:46.104151" level="TRACE">IAC DO 24</msg>
+<msg time="2026-12-14T22:47:46.104217" level="TRACE">IAC WILL 1</msg>
+<msg time="2026-12-14T22:47:46.104266" level="TRACE">IAC WILL 3</msg>
+<msg time="2026-12-14T22:47:46.104324" level="TRACE">IAC DONT 34</msg>
+<msg time="2026-12-14T22:47:46.104421" level="TRACE">recv b'ype c7200) - Console port\r\nPress ENTER to get the '</msg>
+<msg time="2026-12-14T22:47:46.104485" level="INFO">Connected to Dynamips VM "R1" (ID 1, type c7200) - Console port</msg>
+<msg time="2026-12-14T22:47:46.104531" level="TRACE">Return: 'Connected to Dynamips VM "R1" (ID 1, type c7200) - Console port\r\n'</msg>
+<arg>show ip interface brief</arg>
+<doc>Writes the given text plus a newline into the connection.</doc>
+<status status="PASS" start="2026-12-14T22:47:46.103675" elapsed="0.000983"/>
+</kw>
+<kw name="Read Until Prompt" owner="Telnet">
+<msg time="2026-12-14T22:47:46.105128" level="TRACE">Arguments: [  ]</msg>
+<msg time="2026-12-14T22:47:46.105254" level="TRACE">recv b'prompt.\r\n3            unassigned      YES unset  a'</msg>
+<msg time="2026-12-14T22:47:46.105337" level="TRACE">recv b'dministratively down down    \r\nPort-channel1      '</msg>
+<msg time="2026-12-14T22:47:46.105380" level="TRACE">recv b'    10.10.10.1      YES NVRAM  up                 '</msg>
+<msg time="2026-12-14T22:47:46.105419" level="TRACE">recv b'   up      \r\nR1#\r\nR1#\r\nR1#show ip interface brief\r'</msg>
+<msg time="2026-12-14T22:47:46.105458" level="INFO">Press ENTER to get the prompt.
+3            unassigned      YES unset  administratively down down    
+Port-channel1          10.10.10.1      YES NVRAM  up                    up      
+R1#</msg>
+<msg time="2026-12-14T22:47:46.105487" level="TRACE">Return: 'Press ENTER to get the prompt.\r\n3            unassigned      YES unset  administratively down down    \r\nPort-channel1          10.10.10.1      YES NVRAM  up                    up      \r\nR1#\r'</msg>
+<msg time="2026-12-14T22:47:46.105558" level="INFO">${output} = Press ENTER to get the prompt.
+3            unassigned      YES unset  administratively down down    
+Port-channel1          10.10.10.1      YES NVRAM  up                    up      
+R1#</msg>
+<var>${output}</var>
+<doc>Reads output until the prompt is encountered.</doc>
+<status status="PASS" start="2026-12-14T22:47:46.105051" elapsed="0.000528"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2026-12-14T22:47:46.105981" level="TRACE">Arguments: [ 'Press ENTER to get the prompt.\r\n3            unassigned      YES unset  administratively down down    \r\nPort-channel1          10.10.10.1      YES NVRAM  up                    up      \r\nR1#\r' ]</msg>
+<msg time="2026-12-14T22:47:46.106028" level="INFO">Press ENTER to get the prompt.
+3            unassigned      YES unset  administratively down down    
+Port-channel1          10.10.10.1      YES NVRAM  up                    up      
+R1#</msg>
+<msg time="2026-12-14T22:47:46.106053" level="TRACE">Return: None</msg>
+<arg>${output}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2026-12-14T22:47:46.105781" elapsed="0.000295"/>
+</kw>
+<kw name="Should Contain" owner="BuiltIn">
+<msg time="2026-12-14T22:47:46.106505" level="TRACE">Arguments: [ 'Press ENTER to get the prompt.\r\n3            unassigned      YES unset  administratively down down    \r\nPort-channel1          10.10.10.1      YES NVRAM  up                    up      \r\nR1#\r' | 'GigabitEthernet' ]</msg>
+<msg time="2026-12-14T22:47:46.106606" level="FAIL">'Press ENTER to get the prompt.
+3            unassigned      YES unset  administratively down down    
+Port-channel1          10.10.10.1      YES NVRAM  up                    up      
+R1#' does not contain 'GigabitEthernet'</msg>
+<msg time="2026-12-14T22:47:46.106659" level="DEBUG">Traceback (most recent call last):
+  None
+AssertionError: 'Press ENTER to get the prompt.
+3            unassigned      YES unset  administratively down down    
+Port-channel1          10.10.10.1      YES NVRAM  up                    up      
+R1#' does not contain 'GigabitEthernet'</msg>
+<arg>${output}</arg>
+<arg>GigabitEthernet</arg>
+<doc>Fails if the `container` does not contain the `item` one or more times.</doc>
+<status status="FAIL" start="2026-12-14T22:47:46.106279" elapsed="0.000399">'Press ENTER to get the prompt.
+3            unassigned      YES unset  administratively down down    
+Port-channel1          10.10.10.1      YES NVRAM  up                    up      
+R1#' does not contain 'GigabitEthernet'</status>
+</kw>
+<kw name="Close Connection" owner="Telnet" type="TEARDOWN">
+<msg time="2026-12-14T22:47:46.107000" level="TRACE">Arguments: [  ]</msg>
+<msg time="2026-12-14T22:47:46.107161" level="INFO">R1#
+R1#show ip interface brief</msg>
+<msg time="2026-12-14T22:47:46.107198" level="TRACE">Return: '\nR1#\r\nR1#show ip interface brief\r'</msg>
+<doc>Closes the current Telnet connection.</doc>
+<status status="PASS" start="2026-12-14T22:47:46.106958" elapsed="0.000271"/>
+</kw>
+<status status="FAIL" start="2026-12-14T22:47:46.099622" elapsed="0.007730">'Press ENTER to get the prompt.
+3            unassigned      YES unset  administratively down down    
+Port-channel1          10.10.10.1      YES NVRAM  up                    up      
+R1#' does not contain 'GigabitEthernet'</status>
+</test>
+<doc>Connceting to GNS3 routers R1 and R2 and verifying connectivity.</doc>
+<status status="FAIL" start="2026-12-14T22:47:45.901176" elapsed="0.206744"/>
+</suite>
+<statistics>
+<total>
+<stat pass="1" fail="3" skip="0">All Tests</stat>
+</total>
+<tag>
+</tag>
+<suite>
+<stat name="Day01 Router Connectivity" id="s1" pass="1" fail="3" skip="0">Day01 Router Connectivity</stat>
+</suite>
+</statistics>
+<errors>
+</errors>
+</robot>
