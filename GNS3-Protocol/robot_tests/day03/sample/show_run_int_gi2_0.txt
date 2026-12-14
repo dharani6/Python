@@ -1,0 +1,12 @@
+R2#show running-config interface gigabitEthernet2/0
+Building configuration...
+
+Current configuration : 86 bytes
+!
+interface GigabitEthernet2/0
+ no ip address
+ negotiation auto
+ channel-group 1
+end
+
+R2#
